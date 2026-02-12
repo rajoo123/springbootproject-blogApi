@@ -56,7 +56,6 @@ ResponseEntity<List<PostDto>> getPostByCategoryId(@PathVariable("categoryId") In
      List<PostDto> postDtos= this.postService.getPostByCategoryId(categoryId);
      return new ResponseEntity<>(postDtos, HttpStatus.OK);
 
-
 }
 //get posts by user id
 @GetMapping("user/{userId}")

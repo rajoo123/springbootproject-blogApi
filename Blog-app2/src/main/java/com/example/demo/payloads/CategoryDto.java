@@ -16,7 +16,6 @@ import lombok.Setter;
 public class CategoryDto {
 
     private Integer id;
-
     private String Title;
     private String description;
 

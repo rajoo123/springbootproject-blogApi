@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import com.example.demo.entity.User;
 import com.example.demo.payloads.UserDto;
 
 import java.util.List;
@@ -15,9 +16,11 @@ public interface UserService {
 
     List<UserDto> getAllUsers();
 
-    public UserDto  updateuser (UserDto userDto , Integer id);
+    public UserDto  updateuser (UserDto userDto, Integer id);
 
 
     public void deleteUserById(Integer id);
+
+    User registerUser(User user);
 
 }

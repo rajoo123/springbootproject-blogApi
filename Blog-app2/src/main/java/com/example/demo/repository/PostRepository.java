@@ -22,7 +22,6 @@ public interface PostRepository extends JpaRepository<Post,Integer> {
             Pageable pageable
     );
 
-
 //     for pagination
 
     @Override

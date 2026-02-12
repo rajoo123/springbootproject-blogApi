@@ -87,28 +87,29 @@ public class PostServiceImpl implements PostService {
    public List<PostDto> getPostByCategoryId(Integer categoryId){
        Category  cat = this.categoryRepo.findById(categoryId).orElseThrow(()->new ResourceNotFoundException("Not Found Post With This CategoryId "+ categoryId));
        List<Post> posts = this.postRepo.findByCategory(cat);
-
        List<PostDto> postDtos =posts.stream().map(post->modelMapper.map(post,PostDto.class)).collect(Collectors.toList());
-
         return postDtos;
    }
 //   get Post By UserId
        @Override
     public List<PostDto> getPostByUserId(Integer userId){
-        User user = this.userRepo.findById(userId).orElseThrow(() -> new ResourceNotFoundException("Post Not Found with this Used Id " + userId));
-       List<Post> posts = this.postRepo.findByUser(user);
-       List<PostDto> postDtos= posts.stream().map(post->modelMapper.map(post,PostDto.class)).collect(Collectors.toList());
-       return postDtos;
-    }
-//  pagination implementation
 
+        User user = this.userRepo.findById(userId).orElseThrow(() -> new ResourceNotFoundException("Post Not Found with this Used Id " + userId));
+
+       List<Post> posts = this.postRepo.findByUser(user);
+
+       List<PostDto> postDtos= posts.stream().map(post->modelMapper.map(post,PostDto.class)).collect(Collectors.toList());
+
+       return postDtos;
+
+    }
+
+
+//  pagination implementation
     @Override
     public ResponseDto getAllPosts(Integer pageNumber,Integer pageSize, String sortBy, String Dir) {
-
         Sort sort =Dir.equalsIgnoreCase("asc")? Sort.by(sortBy).ascending():Sort.by(sortBy).descending();
-
         PageRequest p = PageRequest.of(pageNumber, pageSize, sort);
-
         Page<Post> pagePost = this.postRepo.findAll(p);
      List<PostDto> postDtos= pagePost.getContent().stream().map(post->modelMapper.map(post,PostDto.class)).collect(Collectors.toList());
     ResponseDto responseDto = new ResponseDto();
