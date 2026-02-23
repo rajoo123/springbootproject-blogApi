@@ -52,7 +52,7 @@ Project Structure
 How to Run
 
 1. Clone the repository  
-2. Create MySQL database   
+2. Create MySQL database = mydb 
 3. Run the project using:
 4. test on postman or Thunder Client in vs Code 
 
