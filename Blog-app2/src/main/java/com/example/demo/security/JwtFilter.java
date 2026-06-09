@@ -4,17 +4,18 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.web.authentication.WebAuthenticationDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+
 @Component
 public class JwtFilter extends OncePerRequestFilter {
 
@@ -23,6 +24,17 @@ public class JwtFilter extends OncePerRequestFilter {
 
     @Autowired
     private UserDetailsService userDetailsService;
+
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request)
+            throws ServletException {
+
+        String path = request.getServletPath();
+
+        return path.startsWith("/auth")
+                || path.startsWith("/v3/api-docs")
+                || path.startsWith("/swagger-ui");
+    }
 
     @Override
     protected void doFilterInternal(
@@ -42,12 +54,12 @@ public class JwtFilter extends OncePerRequestFilter {
                 String username = jwtUtil.extractUsername(token);
 
                 if (username != null &&
-
-                        SecurityContextHolder.getContext().getAuthentication() == null) {
+                        SecurityContextHolder.getContext()
+                                .getAuthentication() == null) {
 
                     UserDetails userDetails =
-
-                            userDetailsService.loadUserByUsername(username);
+                            userDetailsService
+                                    .loadUserByUsername(username);
 
                     if (jwtUtil.validtoken(token, userDetails)) {
 
@@ -56,11 +68,9 @@ public class JwtFilter extends OncePerRequestFilter {
                                         userDetails,
                                         null,
                                         userDetails.getAuthorities()
-
                                 );
 
-                        authToken.setDetails (
-
+                        authToken.setDetails(
                                 new WebAuthenticationDetailsSource()
                                         .buildDetails(request)
                         );
@@ -71,7 +81,7 @@ public class JwtFilter extends OncePerRequestFilter {
                 }
 
             } catch (Exception e) {
-                // ❌ invalid token → ignore & continue
+
                 System.out.println(e.getMessage());
             }
         }
@@ -79,4 +89,3 @@ public class JwtFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 }
-

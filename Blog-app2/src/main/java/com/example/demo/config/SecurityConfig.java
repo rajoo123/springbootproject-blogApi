@@ -51,23 +51,31 @@ public class SecurityConfig{
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http.csrf(csrf -> csrf.disable())
+                .cors(cors -> {})
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                )
+                .authorizeHttpRequests(auth -> auth
+                        // Public
 
-                .sessionManagement(session->
+                        .requestMatchers(
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html"
+                        ).permitAll()
 
-                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                 .authorizeHttpRequests(auth -> auth
-                         // 🔓 Public APIs
                         .requestMatchers("/auth/**").permitAll()
-                         .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
-                         // 🔐 Admin only
+                        .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
+
+                        // Admin
                         .requestMatchers(HttpMethod.POST, "/api/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/**").hasRole("ADMIN")
-                        // Any other request
+
                         .anyRequest().authenticated()
                 );
 
-                 http.addFilterBefore(jwtfilter, UsernamePasswordAuthenticationFilter.class);
+        http.addFilterBefore(jwtfilter, UsernamePasswordAuthenticationFilter.class);
 
 //                .formLogin(form -> form.permitAll())
 //                .logout(logout -> logout

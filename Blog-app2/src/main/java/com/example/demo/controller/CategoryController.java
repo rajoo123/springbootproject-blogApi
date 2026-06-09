@@ -16,15 +16,11 @@ public class CategoryController
 {
     @Autowired
     private CategoryService categoryService;
-
     @PostMapping("/create")
     ResponseEntity<CategoryDto> create(@RequestBody CategoryDto categoryDto)
     {
         CategoryDto saved  = this.categoryService.createcategory(categoryDto);
-
         return  new ResponseEntity<>(saved, HttpStatus.CREATED);
-
-
     }
 
 

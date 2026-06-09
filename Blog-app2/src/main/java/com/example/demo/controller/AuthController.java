@@ -13,7 +13,6 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.web.bind.annotation.*;
-
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
@@ -26,8 +25,6 @@ public class AuthController {
     private UserDetailsService userDetailsService;
     @Autowired
     private UserService userService;
-
-
      @PostMapping("/register")
 
     public ResponseEntity<User> register(@RequestBody User user){
@@ -59,14 +56,10 @@ public class AuthController {
         final String token = jwtUtil.generateToken(userDetails.getUsername());
 
         return token;
-
     }
-
     @GetMapping("/hello")
 
     public String hello() {
-
-        return "Hello! JWT authentication is working ";
-
+        return "Hello! JWT authentication is working";
     }
 }

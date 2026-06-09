@@ -10,8 +10,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 @SpringBootApplication
-public class DemoApplication {
 
+public class DemoApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(DemoApplication.class, args);
 	}
@@ -22,6 +22,7 @@ public ModelMapper modelMapper(){
 
 //    CommandLineRunner encodePasswords(UserRepository userRepo,
 //                                      PasswordEncoder encoder) {
+
 //        return args -> {
 //            for (User u : userRepo.findAll()) {
 //                if (!u.getPassword().startsWith("$2a$")) {
@@ -32,7 +33,5 @@ public ModelMapper modelMapper(){
 //            System.out.println("✅ Old passwords encoded");
 //        };
 //    }
-
-
 
 }

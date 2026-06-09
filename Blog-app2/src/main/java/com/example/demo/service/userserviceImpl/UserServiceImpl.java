@@ -33,7 +33,7 @@ public class UserServiceImpl implements UserService {
     public  User registerUser(User user){
       // Default Role
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-      Role userRole = this.rolerepo.findByName("ROLE_USER");
+      Role userRole = this.rolerepo.findByName("ROLE_ADMIN");
 
 //      Role Assign
 
